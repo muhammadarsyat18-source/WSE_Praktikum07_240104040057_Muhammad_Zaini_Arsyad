@@ -1,0 +1,8 @@
+type Buku { id: ID!, judul: String!, tersedia: Boolean! }
+  input BukuInput { judul: String!, tersedia: Boolean! }
+  type Query { buku(q: String): [Buku!]!, detailBuku(id: ID!): Buku }
+  type Mutation {
+    tambahBuku(input: BukuInput!): Buku!
+    ubahBuku(id: ID!, input: BukuInput!): Buku!
+    hapusBuku(id: ID!): Boolean!
+  }

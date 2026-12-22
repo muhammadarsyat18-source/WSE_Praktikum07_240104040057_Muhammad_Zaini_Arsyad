@@ -1,0 +1,38 @@
+> praktikum07-integrasi-api@1.0.0 testapi
+> node --env-file=.env tests/test-api.cjs --simpan
+
+PASS | Kesehatan server | 200 | target 200
+PASS | REST tanpa token | 401 TOKEN_REQUIRED | target 401 TOKEN_REQUIRED
+PASS | GraphQL tanpa token | 401 TOKEN_REQUIRED | target 401 TOKEN_REQUIRED
+PASS | Login pembaca | 200 | target 200
+PASS | Daftar REST | 200 | target 200
+PASS | Pembaca menulis REST | 403 FORBIDDEN | target 403 FORBIDDEN
+PASS | Daftar GraphQL | 200 | target 200
+PASS | Mutation pembaca | 200 FORBIDDEN | target 200 FORBIDDEN
+PASS | Sesudah penolakan | 200 | target 200
+PASS | Login admin | 200 | target 200
+PASS | Tambah GraphQL | 200 | target 200
+PASS | Detail REST | 200 | target 200
+PASS | Hapus REST | 204 | target 204
+PASS | Detail GraphQL | 200 | target 200
+PASS | Tambah REST | 201 | target 201
+PASS | Ubah REST | 200 | target 200
+PASS | Pencarian GraphQL | 200 | target 200
+PASS | Ubah GraphQL | 200 | target 200
+PASS | Hapus GraphQL | 200 | target 200
+PASS | Detail setelah hapus | 404 BOOK_NOT_FOUND | target 404 BOOK_NOT_FOUND
+PASS | Variabel keliru | 400 GRAPHQL_ERROR | target 400 GRAPHQL_ERROR
+PASS | Query terlalu panjang | 400 INVALID_GRAPHQL_REQUEST | target 400 INVALID_GRAPHQL_REQUEST
+PASS | Terlalu banyak field | 400 QUERY_TOO_COMPLEX | target 400 QUERY_TOO_COMPLEX
+PASS | Judul spasi | 400 INVALID_BOOK | target 400 INVALID_BOOK
+PASS | Tipe ketersediaan | 400 INVALID_BOOK | target 400 INVALID_BOOK
+PASS | ID tambahan | 400 INVALID_BOOK | target 400 INVALID_BOOK
+PASS | JSON rusak | 400 INVALID_JSON | target 400 INVALID_JSON
+PASS | Batas ukuran | 413 PAYLOAD_TOO_LARGE | target 413 PAYLOAD_TOO_LARGE
+PASS | ID nol | 400 INVALID_ID | target 400 INVALID_ID
+PASS | Daftar akhir | 200 | target 200
+PASS | Logout pembaca | 204 | target 204
+PASS | Token lama pembaca | 401 INVALID_TOKEN | target 401 INVALID_TOKEN
+PASS | Logout admin | 204 | target 204
+PASS | Token lama admin | 401 INVALID_TOKEN | target 401 INVALID_TOKEN
+HASIL: 34/34 PASS

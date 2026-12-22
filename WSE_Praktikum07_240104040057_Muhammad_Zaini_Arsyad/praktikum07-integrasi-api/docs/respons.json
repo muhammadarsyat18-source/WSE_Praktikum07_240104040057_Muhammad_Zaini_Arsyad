@@ -1,0 +1,588 @@
+[
+  {
+    "name": "Kesehatan server",
+    "route": "GET /health",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "Server mengirim status ok.",
+    "location": null,
+    "body": {
+      "status": "ok"
+    }
+  },
+  {
+    "name": "REST tanpa token",
+    "route": "GET /api/buku",
+    "expected": "401 TOKEN_REQUIRED",
+    "actual": "401 TOKEN_REQUIRED",
+    "pass": true,
+    "reason": "GET membutuhkan token sesi.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "TOKEN_REQUIRED",
+        "message": "Bearer token diperlukan."
+      }
+    }
+  },
+  {
+    "name": "GraphQL tanpa token",
+    "route": "POST /graphql",
+    "expected": "401 TOKEN_REQUIRED",
+    "actual": "401 TOKEN_REQUIRED",
+    "pass": true,
+    "reason": "Middleware menolak query tanpa sesi.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "TOKEN_REQUIRED",
+        "message": "Bearer token diperlukan."
+      }
+    }
+  },
+  {
+    "name": "Login pembaca",
+    "route": "POST /auth/login",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "Sesi reader berlaku 900 detik.",
+    "location": null,
+    "body": {
+      "success": true,
+      "data": {
+        "access_token": "[disamarkan]",
+        "token_type": "Bearer",
+        "expires_in": 900,
+        "role": "reader"
+      }
+    }
+  },
+  {
+    "name": "Daftar REST",
+    "route": "GET /api/buku",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "Pembaca menerima daftar buku.",
+    "location": null,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 1,
+          "judul": "Dasar Pemrograman Kotlin",
+          "tersedia": true
+        },
+        {
+          "id": 2,
+          "judul": "Dasar Web Service",
+          "tersedia": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "Pembaca menulis REST",
+    "route": "POST /api/buku",
+    "expected": "403 FORBIDDEN",
+    "actual": "403 FORBIDDEN",
+    "pass": true,
+    "reason": "Operasi tambah khusus admin.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "Hanya admin dapat mengubah katalog."
+      }
+    }
+  },
+  {
+    "name": "Daftar GraphQL",
+    "route": "POST /graphql",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "Judul dan ketersediaan cocok setelah ID disamakan.",
+    "location": null,
+    "body": {
+      "data": {
+        "buku": [
+          {
+            "id": "1",
+            "judul": "Dasar Pemrograman Kotlin",
+            "tersedia": true
+          },
+          {
+            "id": "2",
+            "judul": "Dasar Web Service",
+            "tersedia": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Mutation pembaca",
+    "route": "POST /graphql",
+    "expected": "200 FORBIDDEN",
+    "actual": "200 FORBIDDEN",
+    "pass": true,
+    "reason": "Resolver menolak penulisan dan data bernilai null.",
+    "location": null,
+    "body": {
+      "errors": [
+        {
+          "message": "Hanya admin dapat mengubah katalog.",
+          "locations": [
+            {
+              "line": 1,
+              "column": 29
+            }
+          ],
+          "path": [
+            "tambahBuku"
+          ],
+          "extensions": {
+            "code": "FORBIDDEN"
+          }
+        }
+      ],
+      "data": null
+    }
+  },
+  {
+    "name": "Sesudah penolakan",
+    "route": "GET /api/buku",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "Isi katalog sama dengan sebelum kedua percobaan tulis.",
+    "location": null,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 1,
+          "judul": "Dasar Pemrograman Kotlin",
+          "tersedia": true
+        },
+        {
+          "id": 2,
+          "judul": "Dasar Web Service",
+          "tersedia": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "Login admin",
+    "route": "POST /auth/login",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "Sesi admin berlaku 900 detik.",
+    "location": null,
+    "body": {
+      "success": true,
+      "data": {
+        "access_token": "[disamarkan]",
+        "token_type": "Bearer",
+        "expires_in": 900,
+        "role": "admin"
+      }
+    }
+  },
+  {
+    "name": "Tambah GraphQL",
+    "route": "POST /graphql",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "Server memberikan ID untuk buku baru.",
+    "location": null,
+    "body": {
+      "data": {
+        "tambahBuku": {
+          "id": "3",
+          "judul": "Praktik API Kampus",
+          "tersedia": true
+        }
+      }
+    }
+  },
+  {
+    "name": "Detail REST",
+    "route": "GET /api/buku/3",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "REST menemukan judul yang ditulis lewat mutation.",
+    "location": null,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 3,
+        "judul": "Praktik API Kampus",
+        "tersedia": true
+      }
+    }
+  },
+  {
+    "name": "Hapus REST",
+    "route": "DELETE /api/buku/3",
+    "expected": 204,
+    "actual": "204",
+    "pass": true,
+    "reason": "Penghapusan berhasil dengan body kosong.",
+    "location": null,
+    "body": null
+  },
+  {
+    "name": "Detail GraphQL",
+    "route": "POST /graphql",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "Buku yang sudah dihapus menghasilkan null.",
+    "location": null,
+    "body": {
+      "data": {
+        "detailBuku": null
+      }
+    }
+  },
+  {
+    "name": "Tambah REST",
+    "route": "POST /api/buku",
+    "expected": 201,
+    "actual": "201",
+    "pass": true,
+    "reason": "Location menunjuk buku baru.",
+    "location": "/api/buku/4",
+    "body": {
+      "success": true,
+      "data": {
+        "id": 4,
+        "judul": "Praktik API Kampus",
+        "tersedia": true
+      }
+    }
+  },
+  {
+    "name": "Ubah REST",
+    "route": "PUT /api/buku/4",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "Status berubah menjadi tidak tersedia.",
+    "location": null,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 4,
+        "judul": "Praktik API Kampus",
+        "tersedia": false
+      }
+    }
+  },
+  {
+    "name": "Pencarian GraphQL",
+    "route": "POST /graphql",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "Pencarian menemukan perubahan dari PUT.",
+    "location": null,
+    "body": {
+      "data": {
+        "buku": [
+          {
+            "id": "4",
+            "judul": "Praktik API Kampus",
+            "tersedia": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Ubah GraphQL",
+    "route": "POST /graphql",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "Buku kembali tersedia.",
+    "location": null,
+    "body": {
+      "data": {
+        "ubahBuku": {
+          "tersedia": true
+        }
+      }
+    }
+  },
+  {
+    "name": "Hapus GraphQL",
+    "route": "POST /graphql",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "Mutation mengembalikan true.",
+    "location": null,
+    "body": {
+      "data": {
+        "hapusBuku": true
+      }
+    }
+  },
+  {
+    "name": "Detail setelah hapus",
+    "route": "GET /api/buku/4",
+    "expected": "404 BOOK_NOT_FOUND",
+    "actual": "404 BOOK_NOT_FOUND",
+    "pass": true,
+    "reason": "REST tidak menemukan buku yang dihapus via GraphQL.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "BOOK_NOT_FOUND",
+        "message": "Buku tidak ditemukan."
+      }
+    }
+  },
+  {
+    "name": "Variabel keliru",
+    "route": "POST /graphql",
+    "expected": "400 GRAPHQL_ERROR",
+    "actual": "400 GRAPHQL_ERROR",
+    "pass": true,
+    "reason": "Angka 10 ditolak oleh tipe String.",
+    "location": null,
+    "body": {
+      "errors": [
+        {
+          "message": "Variable \"$q\" got invalid value 10; String cannot represent a non string value: 10",
+          "locations": [
+            {
+              "line": 1,
+              "column": 7
+            }
+          ],
+          "extensions": {
+            "code": "GRAPHQL_ERROR"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "Query terlalu panjang",
+    "route": "POST /graphql",
+    "expected": "400 INVALID_GRAPHQL_REQUEST",
+    "actual": "400 INVALID_GRAPHQL_REQUEST",
+    "pass": true,
+    "reason": "Dokumen melampaui 2.000 karakter.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "INVALID_GRAPHQL_REQUEST",
+        "message": "Body GraphQL tidak valid."
+      }
+    }
+  },
+  {
+    "name": "Terlalu banyak field",
+    "route": "POST /graphql",
+    "expected": "400 QUERY_TOO_COMPLEX",
+    "actual": "400 QUERY_TOO_COMPLEX",
+    "pass": true,
+    "reason": "Jumlah field melebihi batas 25.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "QUERY_TOO_COMPLEX",
+        "message": "Query melampaui batas kelas."
+      }
+    }
+  },
+  {
+    "name": "Judul spasi",
+    "route": "POST /api/buku",
+    "expected": "400 INVALID_BOOK",
+    "actual": "400 INVALID_BOOK",
+    "pass": true,
+    "reason": "Judul kosong setelah pemangkasan.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "INVALID_BOOK",
+        "message": "Isi judul dan tersedia tidak valid."
+      }
+    }
+  },
+  {
+    "name": "Tipe ketersediaan",
+    "route": "POST /api/buku",
+    "expected": "400 INVALID_BOOK",
+    "actual": "400 INVALID_BOOK",
+    "pass": true,
+    "reason": "String ditolak untuk kolom boolean.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "INVALID_BOOK",
+        "message": "Isi judul dan tersedia tidak valid."
+      }
+    }
+  },
+  {
+    "name": "ID tambahan",
+    "route": "POST /api/buku",
+    "expected": "400 INVALID_BOOK",
+    "actual": "400 INVALID_BOOK",
+    "pass": true,
+    "reason": "ID ditentukan oleh server.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "INVALID_BOOK",
+        "message": "Isi judul dan tersedia tidak valid."
+      }
+    }
+  },
+  {
+    "name": "JSON rusak",
+    "route": "POST /api/buku",
+    "expected": "400 INVALID_JSON",
+    "actual": "400 INVALID_JSON",
+    "pass": true,
+    "reason": "Objek JSON tidak lengkap.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "INVALID_JSON",
+        "message": "JSON tidak valid."
+      }
+    }
+  },
+  {
+    "name": "Batas ukuran",
+    "route": "POST /api/buku",
+    "expected": "413 PAYLOAD_TOO_LARGE",
+    "actual": "413 PAYLOAD_TOO_LARGE",
+    "pass": true,
+    "reason": "Body melampaui 10 KB.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "PAYLOAD_TOO_LARGE",
+        "message": "Body terlalu besar."
+      }
+    }
+  },
+  {
+    "name": "ID nol",
+    "route": "GET /api/buku/0",
+    "expected": "400 INVALID_ID",
+    "actual": "400 INVALID_ID",
+    "pass": true,
+    "reason": "ID harus bilangan positif.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "INVALID_ID",
+        "message": "ID buku tidak valid."
+      }
+    }
+  },
+  {
+    "name": "Daftar akhir",
+    "route": "GET /api/buku",
+    "expected": 200,
+    "actual": "200",
+    "pass": true,
+    "reason": "Semua data uji telah dihapus dari katalog.",
+    "location": null,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 1,
+          "judul": "Dasar Pemrograman Kotlin",
+          "tersedia": true
+        },
+        {
+          "id": 2,
+          "judul": "Dasar Web Service",
+          "tersedia": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "Logout pembaca",
+    "route": "POST /auth/logout",
+    "expected": 204,
+    "actual": "204",
+    "pass": true,
+    "reason": "Server mengakhiri sesi.",
+    "location": null,
+    "body": null
+  },
+  {
+    "name": "Token lama pembaca",
+    "route": "GET /api/buku",
+    "expected": "401 INVALID_TOKEN",
+    "actual": "401 INVALID_TOKEN",
+    "pass": true,
+    "reason": "Sesi yang dicabut tidak dapat dipakai lagi.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "INVALID_TOKEN",
+        "message": "Token salah atau kedaluwarsa."
+      }
+    }
+  },
+  {
+    "name": "Logout admin",
+    "route": "POST /auth/logout",
+    "expected": 204,
+    "actual": "204",
+    "pass": true,
+    "reason": "Server mengakhiri sesi.",
+    "location": null,
+    "body": null
+  },
+  {
+    "name": "Token lama admin",
+    "route": "GET /api/buku",
+    "expected": "401 INVALID_TOKEN",
+    "actual": "401 INVALID_TOKEN",
+    "pass": true,
+    "reason": "Sesi yang dicabut tidak dapat dipakai lagi.",
+    "location": null,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "INVALID_TOKEN",
+        "message": "Token salah atau kedaluwarsa."
+      }
+    }
+  }
+]

@@ -1,0 +1,58 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:root { font: 16px/1.5 "Segoe UI",sans-serif; color: #29232a; background: #faf8f4; --wine: #74233e; --line: #e5ded5; }
+body, h1, h2, ul { margin: 0; }
+header { border-bottom: 1px solid var(--line); background: white; }
+nav, main { width: min(1080px, 90%); margin: auto; }
+nav, nav strong, #session, .mode, .title, #filter, .check, li { display: flex; align-items: center; gap: 14px; }
+nav, .title { justify-content: space-between; flex-wrap: wrap; }
+nav { padding: 18px 0; }
+nav strong { font: bold 25px Georgia,serif; color: var(--wine); }
+i { position: relative; width: 32px; height: 25px; }
+i::before, i::after { position: absolute; content: ""; width: 15px; height: 22px; background: var(--wine); border-radius: 2px; transform: skewY(12deg); }
+i::after { right: 0; transform: skewY(-12deg); background: #ba704c; }
+#session { font-size: 15px; font-weight: 600; }
+small { color: var(--wine); font-size: 12px; letter-spacing: .15em; font-weight: 700; }
+h1, h2 { font: normal 48px/1.2 Georgia,serif; letter-spacing: -.035em; }
+h2 { font-size: 28px; }
+main { padding: 39px 0; }
+.title { margin: 6px 0 26px; }
+.columns { display: flex; gap: 24px; align-items: flex-start; }
+#access, .shelf, #adminPanel { padding: 28px; background: white; border: 1px solid var(--line); border-radius: 14px; }
+#access { max-width: 430px; margin: 6vh auto; padding: 36px; }
+#access h1 { margin-top: 6px; font-size: 34px; }
+.shelf { flex: 1; min-width: 0; }
+#adminPanel { width: 325px; border-top: 4px solid var(--wine); }
+label { display: block; font-size: 14px; font-weight: 600; }
+form label { margin: 21px 0; }
+input, button, select { min-width: 0; border-radius: 8px; font: 16px "Segoe UI",sans-serif; color: inherit; }
+input, select { width: 100%; padding: 12px; border: 1px solid #cfc5bd; background: white; }
+form label input, form select { margin-top: 7px; }
+.check input { width: 18px; height: 18px; accent-color: var(--wine); margin: 0; }
+.mode select { width: 138px; }
+button { border: 0; color: white; background: var(--wine); padding: 13px 20px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+button:hover { background: #58172c; }
+button:disabled { opacity: .65; cursor: wait; }
+#logout { color: var(--wine); background: #f9eef1; padding: 9px 17px; }
+#login, #add { width: 100%; }
+#notice:empty { display: none; }
+#notice, #status.error { color: #a33228; }
+#status { font-size: 14px; color: #675e5c; margin: 22px 0 12px; }
+ul { padding: 0; }
+li { padding: 16px 0; border-top: 1px solid var(--line); font-weight: 600; }
+li:last-child { padding-bottom: 0; }
+li b { border-radius: 3px 6px 6px 3px; background: #354f67; color: white; font: 16px Georgia; padding: 16px 12px; box-shadow: inset 4px 0 #0003, inset 5px 0 #fff6; }
+li:nth-child(2n) b { background: #a65833; }
+li:nth-child(3n) b { background: var(--wine); }
+li span { overflow-wrap: anywhere; }
+li em { font-size: 13px; font-style: normal; margin-left: auto; background: #e7f3eb; color: #226349; padding: 5px 12px; border-radius: 18px; white-space: nowrap; }
+li em.out { background: #f3efec; color: #64524b; }
+@media(max-width:800px) {
+  .columns, #filter { flex-direction: column; align-items: stretch; }
+  #adminPanel { width: 100%; }
+  h1 { font-size: 38px; }
+  .shelf, #adminPanel, #access { padding: 20px; }
+  li { gap: 9px; font-size: 14px; }
+  li b { padding: 12px 9px; }
+  li em { padding: 4px 6px; font-size: 12px; }
+}

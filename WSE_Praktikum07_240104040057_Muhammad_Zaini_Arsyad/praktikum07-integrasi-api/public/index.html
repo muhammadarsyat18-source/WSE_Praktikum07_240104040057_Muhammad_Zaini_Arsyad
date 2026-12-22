@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruang Baca | Perpustakaan Kampus</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <strong><i aria-hidden="true"></i>Ruang Baca</strong>
+      <div id="session" hidden><span id="account"></span><button id="logout">Keluar</button></div>
+    </nav>
+  </header>
+  <main>
+    <form id="access">
+      <small>PERPUSTAKAAN KAMPUS</small>
+      <h1>Masuk ke katalog</h1>
+      <label>Akun
+        <select id="username"><option value="pembaca">Pembaca</option><option value="admin">Admin</option></select>
+      </label>
+      <label>Kata sandi<input type="password" id="password" required autocomplete="current-password"></label>
+      <button id="login">Masuk</button>
+      <p id="notice" role="alert"></p>
+    </form>
+    <section id="catalog" hidden>
+      <small>PERPUSTAKAAN KAMPUS</small>
+      <div class="title">
+        <h1>Katalog buku</h1>
+        <label class="mode">Mode API
+          <select id="mode"><option value="rest">REST</option><option value="graphql">GraphQL</option></select>
+        </label>
+      </div>
+      <div class="columns">
+        <div class="shelf">
+          <form id="filter">
+            <input id="search" type="search" placeholder="Cari judul buku" maxlength="80" aria-label="Cari judul buku">
+            <button id="load" disabled>Muat katalog</button>
+          </form>
+          <p role="status" id="status"></p>
+          <ul id="books"></ul>
+        </div>
+        <form id="adminPanel" hidden>
+          <h2>Tambah buku</h2>
+          <label>Judul buku<input id="judul" placeholder="Masukkan judul" required maxlength="120"></label>
+          <label class="check"><input id="tersedia" type="checkbox" checked>Tersedia</label>
+          <button id="add">Simpan buku</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
